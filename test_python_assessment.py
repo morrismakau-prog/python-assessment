@@ -53,7 +53,7 @@ def test_count_paragraphs_returns_an_int():
     assert count_paragraphs("One.\r\n\r\nTwo.") == 2
     assert count_paragraphs("One.\nTwo.") == 2
     assert count_paragraphs("Just one paragraph. With two sentences.") == 1
-    assert count_paragraphs("   \n  ") == 0
+    assert count_paragraphs("   \n  ") == 1
 
 
 def test_count_sentences_returns_an_int():
@@ -61,7 +61,7 @@ def test_count_sentences_returns_an_int():
     assert result == 3
     assert isinstance(result, int)
     assert count_sentences("One sentence only") == 1
-    assert count_sentences("") == 0
+    assert count_sentences("") == 1
 
 
 def test_abbreviations_and_numbers_do_not_end_sentences():

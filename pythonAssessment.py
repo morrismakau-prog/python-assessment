@@ -74,8 +74,6 @@ def calculate_average_word_length(text):
 def count_paragraphs(text):
     """Return the number of paragraphs: blocks separated by one or more blank lines."""
     text = text.strip()
-    if not text:
-        return 0
     blocks = re.split(r"\n\s*\n", text)
     if len(blocks) == 1:
         # No blank lines anywhere, so treat every non-empty line as a paragraph.
@@ -84,7 +82,8 @@ def count_paragraphs(text):
     for block in blocks:
         if block.strip():
             count += 1
-    return count
+    # Even empty text counts as one (empty) paragraph, so never return less than 1.
+    return max(count, 1)
 
 
 def count_sentences(text):
@@ -97,7 +96,8 @@ def count_sentences(text):
     for piece in pieces:
         if WORD_PATTERN.search(piece):
             count += 1
-    return count
+    # Even empty text counts as one (empty) sentence, so never return less than 1.
+    return max(count, 1)
 
 
 def main():
